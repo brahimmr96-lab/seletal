@@ -26,9 +26,17 @@ Supported `browser` values are `chrome` and `firefox`. Headless mode defaults to
 
 ## Run on Jenkins
 
-Create a Pipeline job that checks out this repository and uses the `Jenkinsfile`.
-The Jenkins agent needs Java 17 or newer, Maven 3.8 or newer, and Chrome installed.
-The pipeline runs the tests in headless Chrome and publishes the Surefire test
+Build the Jenkins inbound-agent image, which includes Java 21, Maven, and Chrome:
+
+```sh
+docker build -t seletal/jenkins-agent:latest .
+```
+
+Configure a Jenkins inbound agent with the label `selenium-docker`, then run the
+image as that agent using its Jenkins URL, agent name, and secret. The Jenkins
+controller must be reachable from the container; on Linux, `host.docker.internal`
+can be mapped to the host gateway with `--add-host host.docker.internal:host-gateway`.
+The `Jenkinsfile` schedules tests on that labeled agent and publishes Surefire
 reports.
 
 ## Project layout
