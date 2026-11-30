@@ -6,7 +6,7 @@ pipeline {
     stages {
         stage('Test') {
             steps {
-                sh 'mvn -B -ntp clean test -Dbrowser=chrome -Dheadless=true'
+                sh 'mvn -B -ntp clean test -Dbrowser=chrome -Dheadless=true -Dchrome.noSandbox=true'
             }
         }
     }

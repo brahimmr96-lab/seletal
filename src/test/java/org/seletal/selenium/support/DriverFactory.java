@@ -28,7 +28,10 @@ public final class DriverFactory {
     private static WebDriver createChromeDriver(boolean headless) {
         ChromeOptions options = new ChromeOptions();
         if (headless) {
-            options.addArguments("--headless=new");
+            options.addArguments("--headless=new", "--disable-dev-shm-usage");
+        }
+        if (Boolean.getBoolean("chrome.noSandbox")) {
+            options.addArguments("--no-sandbox");
         }
         return new ChromeDriver(options);
     }
