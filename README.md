@@ -49,7 +49,10 @@ docker run -d \
 ```
 
 The `Jenkinsfile` schedules tests on that labeled agent and publishes Surefire
-reports.
+reports. Cucumber also generates `target/cucumber-report.html` (visual report)
+and `target/cucumber-report.json`; both are archived as artifacts on each
+Jenkins build. Open the build's **Artifacts** page and select
+`cucumber-report.html` to view the report.
 
 ## Project layout
 

@@ -14,7 +14,7 @@ pipeline {
     post {
         always {
             junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
-            archiveArtifacts artifacts: 'target/surefire-reports/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'target/cucumber-report.html,target/cucumber-report.json,target/surefire-reports/**', allowEmptyArchive: true
         }
     }
 }
