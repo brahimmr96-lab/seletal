@@ -6,7 +6,7 @@ pipeline {
     stages {
         stage('Test') {
             steps {
-                sh 'mvn -B -ntp clean test -Dbrowser=chrome -Dheadless=true -Dchrome.noSandbox=true'
+                sh 'mvn -B -ntp clean test -Dbrowser=chrome -Dheadless=true -Dgrid.url=http://selenium-grid:4444/wd/hub'
             }
         }
     }

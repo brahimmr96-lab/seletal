@@ -1,0 +1,13 @@
+services:
+  selenium-grid:
+    image: selenium/standalone-chrome:4.27.0
+    ports:
+      - "127.0.0.1:4444:4444"
+    shm_size: 2gb
+    restart: unless-stopped
+    networks:
+      - grid
+
+networks:
+  grid:
+    name: seletal-grid

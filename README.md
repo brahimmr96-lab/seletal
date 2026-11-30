@@ -24,6 +24,24 @@ mvn test -Dbrowser=firefox -DbaseUrl=https://example.com -Dheadless=false
 
 Supported `browser` values are `chrome` and `firefox`. Headless mode defaults to `true`.
 
+## Run against Selenium Grid
+
+Start a local Selenium Grid with Chrome. The Grid endpoint is published only on
+localhost:
+
+```sh
+docker compose up -d
+```
+
+Run tests against the Grid instead of starting a local browser:
+
+```sh
+mvn test -Dbrowser=chrome -Dgrid.url=http://localhost:4444/wd/hub
+```
+
+Use `-Dbrowser=firefox` with a Grid that has Firefox nodes. When `grid.url` is
+unset or blank, tests continue to start a local browser as before.
+
 ## Run on Jenkins
 
 Build the Jenkins inbound-agent image, which includes Java 21, Maven, and Chrome:
@@ -48,8 +66,20 @@ docker run -d \
   seletal/jenkins-agent:latest
 ```
 
-The `Jenkinsfile` schedules tests on that labeled agent and publishes Surefire
-reports. Cucumber also generates `target/cucumber-report.html` (visual report)
+Start the Grid service on the Docker host with `docker compose up -d` before
+running the Jenkins pipeline. Connect the agent to the Grid's private Docker
+network once:
+
+```sh
+docker network connect seletal-grid setal-jenkins-agent
+```
+
+For a newly created agent container, also pass `--network seletal-grid` to its
+`docker run` command. The Jenkins agent and Grid communicate privately using
+`selenium-grid:4444`; only localhost can reach the published Grid port. The
+`Jenkinsfile` schedules tests on that labeled agent against the Grid and
+publishes Surefire reports. Cucumber also generates
+`target/cucumber-report.html` (visual report)
 and `target/cucumber-report.json`; both are archived as artifacts on each
 Jenkins build. Open the build's **Artifacts** page and select
 `cucumber-report.html` to view the report. The HTML is rendered from Cucumber's
