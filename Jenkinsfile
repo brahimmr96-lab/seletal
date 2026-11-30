@@ -13,8 +13,9 @@ pipeline {
 
     post {
         always {
+            sh 'python3 scripts/generate-cucumber-report.py'
             junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
-            archiveArtifacts artifacts: 'target/cucumber-report.html,target/cucumber-report.json,target/surefire-reports/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'target/cucumber-report.html,target/cucumber-report.css,target/cucumber-report.json,target/surefire-reports/**', allowEmptyArchive: true
         }
     }
 }

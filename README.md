@@ -52,7 +52,9 @@ The `Jenkinsfile` schedules tests on that labeled agent and publishes Surefire
 reports. Cucumber also generates `target/cucumber-report.html` (visual report)
 and `target/cucumber-report.json`; both are archived as artifacts on each
 Jenkins build. Open the build's **Artifacts** page and select
-`cucumber-report.html` to view the report.
+`cucumber-report.html` to view the report. The HTML is rendered from Cucumber's
+JSON results as static HTML and CSS so it displays under Jenkins' artifact
+content-security policy without requiring JavaScript.
 
 ## Project layout
 

@@ -3,7 +3,7 @@ FROM jenkins/inbound-agent:jdk21
 USER root
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl gnupg maven \
+    && apt-get install -y --no-install-recommends ca-certificates curl gnupg maven python3 \
     && install -d -m 0755 /etc/apt/keyrings \
     && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
         | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg \
