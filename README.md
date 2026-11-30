@@ -32,10 +32,22 @@ Build the Jenkins inbound-agent image, which includes Java 21, Maven, and Chrome
 docker build -t seletal/jenkins-agent:latest .
 ```
 
-Configure a Jenkins inbound agent with the label `selenium-docker`, then run the
-image as that agent using its Jenkins URL, agent name, and secret. The Jenkins
-controller must be reachable from the container; on Linux, `host.docker.internal`
-can be mapped to the host gateway with `--add-host host.docker.internal:host-gateway`.
+The Jenkins inbound node is named `SelaTal-Docker` and uses the label
+`selenium-docker`. Start its container with the node secret from Jenkins:
+
+```sh
+docker run -d \
+  --name seletal-jenkins-agent \
+  --restart unless-stopped \
+  --add-host host.docker.internal:host-gateway \
+  -e JENKINS_URL=http://host.docker.internal:8080/ \
+  -e JENKINS_AGENT_NAME=SelaTal-Docker \
+  -e JENKINS_SECRET=YOUR_AGENT_SECRET \
+  -e JENKINS_WEB_SOCKET=true \
+  -e JENKINS_AGENT_WORKDIR=/home/jenkins/agent \
+  seletal/jenkins-agent:latest
+```
+
 The `Jenkinsfile` schedules tests on that labeled agent and publishes Surefire
 reports.
 
