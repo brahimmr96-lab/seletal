@@ -3,7 +3,7 @@ FROM jenkins/inbound-agent:jdk21
 USER root
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl gnupg maven python3 \
+    && apt-get install -y --no-install-recommends ca-certificates curl gnupg maven nodejs npm python3 \
     && install -d -m 0755 /etc/apt/keyrings \
     && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
         | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg \
@@ -11,6 +11,8 @@ RUN apt-get update \
         > /etc/apt/sources.list.d/google-chrome.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends google-chrome-stable \
+    && npm install --global allure@3.16.0 \
+    && allure --version \
     && rm -rf /var/lib/apt/lists/*
 
 USER jenkins

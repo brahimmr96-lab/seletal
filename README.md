@@ -59,7 +59,8 @@ unset or blank, tests continue to start a local browser as before.
 
 ## Run on Jenkins
 
-Build the Jenkins inbound-agent image, which includes Java 21, Maven, and Chrome:
+Build the Jenkins inbound-agent image, which includes Java 21, Maven, Chrome,
+and the Allure 3.16.0 CLI:
 
 ```sh
 docker build -t seletal/jenkins-agent:latest .
@@ -86,7 +87,7 @@ running the Jenkins pipeline. Connect the agent to the Grid's private Docker
 network once:
 
 ```sh
-docker network connect seletal-grid setal-jenkins-agent
+docker network connect seletal-grid seletal-jenkins-agent
 ```
 
 For a newly created agent container, also pass `--network seletal-grid` to its
@@ -94,9 +95,10 @@ For a newly created agent container, also pass `--network seletal-grid` to its
 `selenium-grid:4444`; only localhost can reach the published Grid port. The
 `Jenkinsfile` schedules tests on that labeled agent against the Grid and
 publishes Surefire reports and an interactive Allure report. Install the
-**Allure Report** Jenkins plugin and configure an Allure commandline installation
-under **Manage Jenkins → Tools**. Cucumber writes Allure results to
-`target/allure-results`, which the pipeline publishes. Cucumber also generates
+**Allure Report** Jenkins plugin. The agent image provides the Allure 3 CLI on
+`PATH`, as required by the pipeline's `allureVersion: '3'` setting. Cucumber
+writes Allure results to `target/allure-results`, which the pipeline publishes.
+Cucumber also generates
 `target/cucumber-report.html` (visual report)
 and `target/cucumber-report.json`; both are archived as artifacts on each
 Jenkins build. Open the build's **Artifacts** page and select
