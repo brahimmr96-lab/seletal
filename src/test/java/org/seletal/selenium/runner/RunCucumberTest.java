@@ -10,7 +10,8 @@ import org.junit.runner.RunWith;
     glue = "org.seletal.selenium.steps",
     plugin = {
         "pretty",
-        "json:target/cucumber-report.json"
+        "json:target/cucumber-report.json",
+        "io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
     },
     monochrome = true
 )

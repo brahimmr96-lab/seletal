@@ -29,6 +29,7 @@ pipeline {
         stage('Generate Report') {
             steps {
                 sh 'python3 scripts/generate-cucumber-report.py'
+                allure includeProperties: false, results: [[path: 'target/allure-results']]
             }
         }
     }
@@ -36,7 +37,7 @@ pipeline {
     post {
         always {
             junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
-            archiveArtifacts artifacts: 'target/cucumber-report.html,target/cucumber-report.css,target/cucumber-report.json,target/surefire-reports/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'target/cucumber-report.html,target/cucumber-report.css,target/cucumber-report.json,target/allure-results/**,target/surefire-reports/**', allowEmptyArchive: true
         }
     }
 }
