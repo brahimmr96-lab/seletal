@@ -1,0 +1,12 @@
+{
+  "searches": [
+    {
+      "query": "pliers",
+      "expectedNameContains": "pliers"
+    },
+    {
+      "query": "hammer",
+      "expectedNameContains": "hammer"
+    }
+  ]
+}

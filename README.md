@@ -34,8 +34,10 @@ filters, eco-friendly filtering, pagination, and opening a product by name.
 `ToolshopPage.Product` provides each visible product's ID, name, price, stock
 status, and URL.
 
-The base URL can be overridden with `-DbaseUrl=...`. A Cucumber scenario checks
-that dynamically loaded catalog products expose names and prices.
+The base URL can be overridden with `-DbaseUrl=...`. The Toolshop scenario loads
+search cases from `src/test/resources/fixtures/toolshop-search.json`, so test
+queries and expected product-name fragments can be changed without editing
+step definitions or the feature.
 
 ## Run against Selenium Grid
 
