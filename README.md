@@ -93,7 +93,10 @@ For a newly created agent container, also pass `--network seletal-grid` to its
 `docker run` command. The Jenkins agent and Grid communicate privately using
 `selenium-grid:4444`; only localhost can reach the published Grid port. The
 `Jenkinsfile` schedules tests on that labeled agent against the Grid and
-publishes Surefire reports. Cucumber also generates
+publishes Surefire reports and an interactive Allure report. Install the
+**Allure Report** Jenkins plugin and configure an Allure commandline installation
+under **Manage Jenkins → Tools**. Cucumber writes Allure results to
+`target/allure-results`, which the pipeline publishes. Cucumber also generates
 `target/cucumber-report.html` (visual report)
 and `target/cucumber-report.json`; both are archived as artifacts on each
 Jenkins build. Open the build's **Artifacts** page and select

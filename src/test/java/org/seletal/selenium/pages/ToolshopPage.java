@@ -1,6 +1,7 @@
 package org.seletal.selenium.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -140,8 +141,12 @@ public class ToolshopPage {
     }
 
     private List<String> productIds() {
-        return driver.findElements(PRODUCT_CARDS).stream()
-            .map(card -> card.getDomAttribute("data-test"))
+        List<?> ids = (List<?>) ((JavascriptExecutor) driver).executeScript(
+            "return Array.from(document.querySelectorAll(\"a[data-test^='product-']\"))"
+                + ".map(card => card.getAttribute('data-test'));"
+        );
+        return ids.stream()
+            .map(String::valueOf)
             .toList();
     }
 
