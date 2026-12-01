@@ -29,7 +29,7 @@ pipeline {
         stage('Generate Report') {
             steps {
                 sh 'python3 scripts/generate-cucumber-report.py'
-                allure includeProperties: false, results: [[path: 'target/allure-results']]
+                allure allureVersion: '3', includeProperties: false, results: [[path: 'target/allure-results']]
             }
         }
     }
