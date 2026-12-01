@@ -24,6 +24,19 @@ mvn test -Dbrowser=firefox -DbaseUrl=https://example.com -Dheadless=false
 
 Supported `browser` values are `chrome` and `firefox`. Headless mode defaults to `true`.
 
+## Toolshop page model
+
+`ToolshopPage` models the live catalog at
+`https://practicesoftwaretesting.com/`. Product data is read from the currently
+rendered catalog at runtime; product IDs, names, prices, and stock status are
+not hard-coded. The model supports searching, sorting, category and brand
+filters, eco-friendly filtering, pagination, and opening a product by name.
+`ToolshopPage.Product` provides each visible product's ID, name, price, stock
+status, and URL.
+
+The base URL can be overridden with `-DbaseUrl=...`. A Cucumber scenario checks
+that dynamically loaded catalog products expose names and prices.
+
 ## Run against Selenium Grid
 
 Start a local Selenium Grid with Chrome. The Grid endpoint is published only on
