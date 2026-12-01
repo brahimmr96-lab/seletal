@@ -27,9 +27,6 @@ pipeline {
         }
 
         stage('Generate Report') {
-            when {
-                always()
-            }
             steps {
                 sh 'python3 scripts/generate-cucumber-report.py'
             }
